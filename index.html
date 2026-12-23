@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>쿠키쿠</title>
+  <meta name="description" content="초코맛, 말차맛, 바닐라맛 쿠키를 파는 쿠키쿠입니다.">
+  <meta name="theme-color" content="#F4DC9C">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-skip>본문으로 바로 가기</a>
+
+  <!-- 머리글: 로고와 메뉴 -->
+  <header class="site-header">
+    <a class="logo" href="#/"><img src="img/logo.svg" alt="쿠키쿠 첫 화면" width="118" height="38"></a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="#/shop" data-nav="shop">쿠키</a>
+      <a href="#/grade" data-nav="grade">등급 혜택</a>
+      <a href="#/login" data-nav="login" id="navLogin">로그인</a>
+      <a href="#/mypage" data-nav="mypage" id="navMypage" hidden>마이페이지</a>
+      <a href="#/cart" data-nav="cart">장바구니 <span class="cart-count" id="cartCount" aria-label="담은 개수">0</span></a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 첫 화면 슬라이드: 사진 4장이 6초마다 바뀜 -->
+    <section class="hero" id="viewHero" aria-roledescription="슬라이드" aria-label="쿠키쿠 소식" hidden>
+      <div class="slides" id="slides">
+        <article class="slide is-on" style="--ground:#F4DA9C">
+          <img src="img/slide-1.jpg" alt="초코, 말차, 바닐라 쿠키를 높이 쌓은 모습" width="1800" height="1000">
+          <div class="slide-text">
+            <h1>오늘은 무슨 맛으로 할까요</h1>
+            <p>초코, 말차, 바닐라. 쿠키 여덟 가지를 구워 두었어요.</p>
+            <a class="btn" href="#/shop">쿠키 고르기</a>
+          </div>
+        </article>
+        <article class="slide is-dark" style="--ground:#55301F">
+          <img src="img/slide-2.jpg" alt="한 입 베어 문 더블초코 쿠키와 초콜릿 조각" width="1800" height="1000">
+          <div class="slide-text">
+            <h2>초코는 진할수록 좋으니까</h2>
+            <p>반죽에도 초콜릿, 위에도 큼직한 초콜릿 조각.</p>
+            <a class="btn" href="#/shop?cat=초코맛">초코맛 보기</a>
+          </div>
+        </article>
+        <article class="slide" style="--ground:#B9BE83">
+          <img src="img/slide-3.jpg" alt="크림을 넣은 말차 샌드와 슈거파우더를 입힌 말차 쿠키" width="1800" height="1000">
+          <div class="slide-text">
+            <h2>쌉싸름한 말차에 달콤한 크림</h2>
+            <p>진한 말차 반죽으로 단맛의 균형을 맞췄어요.</p>
+            <a class="btn" href="#/shop?cat=말차맛">말차맛 보기</a>
+          </div>
+        </article>
+        <article class="slide" style="--ground:#F3D58A">
+          <img src="img/slide-4.jpg" alt="여러 가지 쿠키가 담긴 초콜릿색 상자" width="1800" height="1000">
+          <div class="slide-text">
+            <h2>가입하면 3,000P를 먼저 드려요</h2>
+            <p>첫 주문부터 바로 쓸 수 있어요.</p>
+            <a class="btn" href="#/join">회원가입</a>
+          </div>
+        </article>
+      </div>
+      <div class="slide-control">
+        <div class="slide-dots" id="slideDots"></div>
+        <button type="button" class="slide-pause" id="slidePause">멈춤</button>
+      </div>
+    </section>
+
+    <!-- 상품 목록 · 검색 · 분류 필터 -->
+    <section class="shop wrap" id="viewShop" aria-labelledby="shopTitle" hidden>
+      <div class="shop-head">
+        <h2 id="shopTitle">쿠키</h2>
+        <form class="search" id="searchForm" role="search">
+          <label for="searchInput">쿠키 검색</label>
+          <input type="search" id="searchInput" placeholder="예: 말차 크림" autocomplete="off">
+        </form>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="맛 고르기"></div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <ul class="product-grid" id="productGrid"></ul>
+    </section>
+
+    <!-- 등급 혜택 -->
+    <section class="grade" id="viewGrade" aria-labelledby="gradeTitle" hidden>
+      <div class="wrap">
+        <h2 id="gradeTitle">많이 드실수록 많이 쌓여요</h2>
+        <p class="grade-lead">누적 결제 금액에 따라 등급이 오르고, 결제할 때마다 등급별 비율로 포인트가 쌓입니다. 1P는 1원처럼 쓸 수 있어요.</p>
+        <ol class="grade-list" id="gradeList"></ol>
+      </div>
+    </section>
+
+    <!-- 상품 상세 -->
+    <section class="detail" id="viewProduct" aria-label="상품 상세" hidden></section>
+
+    <!-- 장바구니 -->
+    <section class="wrap page" id="viewCart" aria-labelledby="cartTitle" hidden>
+      <h1 id="cartTitle">장바구니</h1>
+      <div id="cartBody"></div>
+    </section>
+
+    <!-- 체험 결제 -->
+    <section class="wrap page" id="viewCheckout" aria-labelledby="checkoutTitle" hidden>
+      <h1 id="checkoutTitle">체험 결제</h1>
+      <p class="notice">연습용 결제예요. 실제로 돈이 빠져나가거나 쿠키가 배송되지 않고, 주문 내역만 남습니다.</p>
+      <form class="split" id="checkoutForm" novalidate>
+        <div class="fields">
+          <h2>받는 분</h2>
+          <div class="field"><label for="coName">이름</label><input id="coName" name="receiver" autocomplete="name" maxlength="30"><p class="error" data-for="receiver"></p></div>
+          <div class="field"><label for="coPhone">전화번호</label><input id="coPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"><p class="error" data-for="phone"></p></div>
+          <div class="field"><label for="coAddress">주소</label><input id="coAddress" name="address" autocomplete="street-address" maxlength="100"><p class="error" data-for="address"></p></div>
+          <h2>포인트</h2>
+          <div class="field">
+            <label for="coPoint">사용할 포인트</label>
+            <div class="point-row"><input id="coPoint" name="point" inputmode="numeric" value="0"><button type="button" class="btn btn-line" id="pointAll">모두 쓰기</button></div>
+            <p class="hint" id="pointHint"></p>
+          </div>
+        </div>
+        <div class="summary" id="checkoutSummary"></div>
+      </form>
+    </section>
+
+    <!-- 주문 완료 -->
+    <section class="wrap page narrow" id="viewDone" aria-label="주문 완료" hidden></section>
+
+    <!-- 로그인 -->
+    <section class="wrap page narrow" id="viewLogin" aria-labelledby="loginTitle" hidden>
+      <h1 id="loginTitle">로그인</h1>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="loginEmail">이메일</label><input id="loginEmail" name="email" type="email" autocomplete="username"></div>
+        <div class="field"><label for="loginPw">비밀번호</label><input id="loginPw" name="password" type="password" autocomplete="current-password"></div>
+        <p class="error" data-for="form" role="alert"></p>
+        <button class="btn btn-wide">로그인</button>
+      </form>
+      <p class="swap">아직 회원이 아니신가요? <a href="#/join">회원가입</a></p>
+    </section>
+
+    <!-- 회원가입 -->
+    <section class="wrap page narrow" id="viewJoin" aria-labelledby="joinTitle" hidden>
+      <h1 id="joinTitle">회원가입</h1>
+      <p class="notice">가입하면 3,000P를 드려요. 체험용 쇼핑몰이라 회원 정보는 지금 쓰는 브라우저에만 저장됩니다. 평소에 쓰는 비밀번호는 넣지 마세요.</p>
+      <form id="joinForm" novalidate>
+        <div class="field"><label for="joinName">이름</label><input id="joinName" name="name" autocomplete="name" maxlength="30"><p class="error" data-for="name"></p></div>
+        <div class="field"><label for="joinEmail">이메일</label><input id="joinEmail" name="email" type="email" autocomplete="username" maxlength="80"><p class="error" data-for="email"></p></div>
+        <div class="field"><label for="joinPw">비밀번호 (8자 이상)</label><input id="joinPw" name="password" type="password" autocomplete="new-password"><p class="error" data-for="password"></p></div>
+        <div class="field"><label for="joinPw2">비밀번호 확인</label><input id="joinPw2" name="password2" type="password" autocomplete="new-password"><p class="error" data-for="password2"></p></div>
+        <button class="btn btn-wide">회원가입</button>
+      </form>
+      <p class="swap">이미 회원이신가요? <a href="#/login">로그인</a></p>
+    </section>
+
+    <!-- 마이페이지 -->
+    <section class="wrap page" id="viewMypage" aria-label="마이페이지" hidden></section>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">쿠키쿠</p>
+      <p>AI 활용 교육에서 만든 연습용 쇼핑몰입니다. 실제 결제와 배송은 이루어지지 않습니다.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">쿠키쿠를 이용하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
